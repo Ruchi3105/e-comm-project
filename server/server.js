@@ -25,6 +25,14 @@ const allowedOrigins = [
 //API to listen Stripe Webhook
 app.post('/api/stripe', express.raw({type: "application/json"}), stripeWebHooks)
 
+
+// app.post(
+//   "/api/clerk/webhook",
+//   express.raw({ type: "application/json" }),
+//   clerkWebHooks
+// );
+
+
 app.use(
   cors({
     origin: function (origin, callback) {

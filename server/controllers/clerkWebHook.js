@@ -4,7 +4,7 @@ import { Webhook } from "svix";
 const clerkWebHooks = async (req, res) => {
     try {
         const whook = new Webhook(process.env.SIGNING_SECRET);
-
+        console.log("whook" ,whook);
         const headers = {
             "svix-id": req.headers["svix-id"],
             "svix-timestamp": req.headers["svix-timestamp"],
@@ -15,7 +15,7 @@ const clerkWebHooks = async (req, res) => {
         await whook.verify(JSON.stringify(req.body), headers);
 
         const { data, type } = req.body;
-
+        console.log("data",data);
         // Basic validation
         if (!data.email_addresses?.[0]?.email_address) {
             throw new Error("Missing email address in webhook payload.");

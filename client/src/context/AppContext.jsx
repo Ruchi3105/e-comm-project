@@ -42,6 +42,7 @@ export const AppContextProvider = ({ children }) => {
 
   //Fetch User Data on load
   const fetchUser = useCallback(async () => {
+    console.log(await getToken());
     try {
       const { data } = await axios.get("/api/user", {
         headers: { Authorization: `Bearer ${await getToken()}` },
